@@ -1,6 +1,5 @@
 ### 5. `README_IT.md` (Italiano - Per il contesto locale/EU)
 
-```markdown
 # 🌍 Universal Health Data Gateway (UHDG)
 > **"Rendere i dati sanitari essenziali portatili, sicuri e disponibili ovunque."**
 
@@ -36,14 +35,18 @@ Le infrastrutture pubbliche esistenti (come i portali EHR nazionali, i fascicoli
 ```bash
 pip install -r requirements.txt
 python demo_sim.py
+```
+
 I dettagli dell'output generato dalla simulazione sono consultabili nel repository:
 
-🔗 Visualizza output della demo (demo_output.txt)
+🔗 Visualizza l'[output della demo](demo_output.txt)
 
 🤝 Chiamata alla Community
+
 Nota dell'Autore: Questo repository è un blueprint architetturale e un modello concettuale aperto. L'obiettivo è coordinare e coinvolgere la community open source (sviluppatori, architetti di sicurezza, esperti HL7 FHIR, ONG e organizzazioni di soccorso) per sviluppare insieme connettori, regole di compliance e integrazioni modulari.
 
-Progetto di ricerca indipendente: prospetto-sanitario.blogspot.com
+Altro progetto nato dal volontariato indipendente:
+[Progetto SME - Sintesi Medica di Emergenza](https://sintesi-medica.blogspot.com)
 
 ## 📊 Fonti Dati e Registro dei Nodi Sanitari Globali
 
