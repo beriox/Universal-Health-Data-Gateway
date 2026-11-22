@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8f6">
+  <meta name="description" content="Visita Chiara: una scheda sanitaria personale per prepararsi a una visita e consultare documenti scelti sul proprio dispositivo.">
+  <title>Visita Chiara — Scheda sanitaria personale</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigazione Visita Chiara">
+      <a class="brand" href="#overview" aria-label="Visita Chiara, pagina iniziale">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27S4.5 20.1 4.5 11.8A6.3 6.3 0 0 1 16 8.4a6.3 6.3 0 0 1 11.5 3.4C27.5 20.1 16 27 16 27Z"/><path d="M9.5 16h4l2-4 3.1 8 2.1-4h2.8"/></svg></span>
+        <span class="brand-name">Visita<span> Chiara</span></span>
+      </a>
+      <div class="workspace-label">IL TUO SPAZIO</div>
+      <nav class="primary-nav">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">◫</span>Panoramica</a>
+        <a class="nav-link" href="#documents"><span class="nav-icon">▤</span>Documenti</a>
+        <a class="nav-link" href="#contacts"><span class="nav-icon">♡</span>Persone fidate</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-mini"><span class="privacy-dot"></span><div><strong>I tuoi dati, sul tuo dispositivo</strong><small>La demo non invia i file scelti</small></div></div>
+        <a class="profile-mini" href="#documents"><span class="avatar">VC</span><span><strong>Aggiungi documenti</strong><small>PDF, scansioni, foto, cartelle</small></span><span class="chevron">›</span></a>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="breadcrumb"><strong>Scheda sanitaria</strong></div>
+        <div class="topbar-actions"><span class="demo-chip"><span></span>DATI DI ESEMPIO</span><button class="outline-button header-download" id="download-excel-top" type="button">↓ Scarica Excel</button><a class="ide-link" href="https://carelink-5vtw753v.manus.space/" target="_blank" rel="noopener noreferrer">Apri Editor completo <span aria-hidden="true">↗</span></a></div>
+      </header>
+
+      <section class="welcome-row">
+        <div><p class="eyebrow">IL TUO PROMEMORIA, SEMPRE CON TE</p><h1>Pronto per la prossima visita?</h1><p class="welcome-copy">Un riepilogo chiaro delle informazioni che vuoi portare con te.</p></div>
+        <div class="updated-label"><span class="pulse-dot"></span><span id="updated-label">Dati dimostrativi</span></div>
+      </section>
+      <p class="demo-warning"><strong>Prototipo dimostrativo.</strong> Usa solo i dati inventati inclusi: non inserire dati sanitari reali.</p>
+
+      <section class="fast-track-card" aria-labelledby="fast-track-title">
+        <div class="fast-track-head">
+          <div class="fast-track-title"><span class="medical-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-4.8-8-11.2A4.8 4.8 0 0 1 12 7.2a4.8 4.8 0 0 1 8 2.6C20 16.2 12 21 12 21Z"/><path d="M7.5 12h3l1.5-3 2.2 6 1.4-3h1.7"/></svg></span><div><div class="card-kicker">ACCESSO RAPIDO · INFORMAZIONI ESSENZIALI</div><h2 id="fast-track-title">Scheda sanitaria <span class="active-status"><i></i>attiva</span></h2></div></div>
+          <span class="lock-label"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="8" width="12" height="9" rx="2"/><path d="M7 8V5.8a3 3 0 0 1 6 0V8"/></svg>Solo per chi ti assiste</span>
+        </div>
+        <div class="identity-row">
+          <div class="person-avatar" id="person-avatar">GR</div>
+          <div class="person-name"><h3 id="patient-name">Giulia Rossi</h3><span>Nata il <strong id="patient-birthdate">12 giugno 1984</strong></span></div>
+          <div class="blood-type"><span class="blood-icon">+</span><div><small>GRUPPO SANGUIGNO</small><strong id="patient-blood">0 positivo</strong></div></div>
+          <div class="person-id"><span>PROFILO PERSONALE</span><strong id="patient-id">Scheda aggiornata</strong></div>
+        </div>
+        <div class="info-grid">
+          <article class="info-tile allergy-tile"><div class="tile-heading"><span class="tile-icon red">!</span><h3>Allergie note</h3></div><div id="allergies-list" class="tag-list"></div></article>
+          <article class="info-tile"><div class="tile-heading"><span class="tile-icon teal">↗</span><h3>Terapie attuali</h3></div><ul id="therapies-list" class="plain-list"></ul></article>
+          <article class="info-tile"><div class="tile-heading"><span class="tile-icon blue">✚</span><h3>Interventi rilevanti</h3></div><ul id="interventions-list" class="plain-list"></ul></article>
+        </div>
+        <div class="card-footer"><span><span class="footer-dot"></span>Riepilogo personale · da verificare con un professionista</span><button class="text-action" id="edit-profile" type="button">Modifica dati <span>↗</span></button></div>
+      </section>
+
+      <section class="content-grid" id="contacts">
+        <article class="panel contacts-panel">
+          <div class="panel-heading"><div><p class="eyebrow">LA TUA RETE DI SUPPORTO</p><h2>Persone da contattare</h2></div><span class="soft-count" id="contact-count">2 persone</span></div>
+          <p class="panel-description">Chi può aiutarti o essere avvisato quando serve.</p>
+          <div id="contacts-list" class="contacts-list"></div>
+          <button class="add-contact" id="add-contact" type="button"><span>＋</span> Aggiungi un contatto</button>
+        </article>
+
+        <article class="panel export-panel">
+          <div class="export-art" aria-hidden="true"><div class="art-sheet"><span></span><span></span><span></span><span></span></div><div class="art-download">↓</div></div>
+          <div class="export-content"><p class="eyebrow">PRIMA DELLA VISITA</p><h2>Porta con te il quadro completo.</h2><p>Scarica il tuo SME in formato Excel e consulta il riepilogo anche senza connessione.</p><button class="primary-button" id="download-excel" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m0 0 3.5-3.5M10 12 6.5 8.5M4 13v3h12v-3"/></svg>Scarica SME completo <span class="file-type">.XLSX</span></button><button class="secondary-link" id="download-csv" type="button">Scarica la scheda rapida .CSV</button><p class="export-note" id="export-status" aria-live="polite">Il file Excel viene esportato dal tuo Google Sheet.</p></div>
+        </article>
+      </section>
+
+      <section class="panel documents-panel" id="documents">
+        <div class="panel-heading document-heading"><div><p class="eyebrow">SUL TUO DISPOSITIVO</p><h2>I tuoi documenti sanitari</h2></div><div class="document-actions"><span class="drive-state" id="file-count"><i></i>Nessun file scelto</span><button class="outline-button" id="choose-files" type="button">＋ Scegli file</button></div></div>
+        <div class="drive-banner" id="drive-banner"><span class="drive-banner-icon">↗</span><div><strong>Scegli tu da dove arrivano i documenti.</strong><p>Apri file o cartelle disponibili sul dispositivo: PDF, scansioni, immagini, documenti. Su smartphone il selettore può mostrare anche le app cloud installate.</p></div></div>
+        <div class="file-picker-actions"><button class="outline-button" id="choose-folder" type="button">Scegli una cartella</button><button class="outline-button" id="choose-photo" type="button">Scatta / aggiungi una foto</button><button class="clear-files" id="clear-files" type="button" hidden>Rimuovi selezione</button></div>
+        <input id="file-input" class="visually-hidden" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.heic,.txt,.rtf,.doc,.docx,.odt,.xls,.xlsx,.csv,.json,application/pdf,image/*,text/plain,application/json">
+        <input id="folder-input" class="visually-hidden" type="file" multiple webkitdirectory directory>
+        <input id="photo-input" class="visually-hidden" type="file" accept="image/*" capture="environment">
+        <div class="files-list" id="files-list" aria-live="polite"></div>
+        <div class="documents-footnote"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15Z"/><path d="M10 9v4m0-7h.01"/></svg><span>Questa demo non trasferisce né salva i file scelti: li apre nel browser. Su PC puoi scegliere anche una chiavetta o una cartella sincronizzata; su smartphone usa il selettore file del sistema.</span></div>
+      </section>
+      <footer class="page-footer"><span>Visita Chiara · prototipo dimostrativo</span><span>Non è uno strumento diagnostico né un servizio di emergenza.</span></footer>
+    </main>
+  </div>
+
+  <dialog class="settings-dialog contact-dialog" id="contact-dialog" aria-labelledby="contact-title">
+    <form method="dialog" id="contact-form">
+      <div class="dialog-header"><div><p class="eyebrow">RETE DI SUPPORTO</p><h2 id="contact-title">Aggiungi un contatto</h2></div><button class="close-button" value="cancel" aria-label="Chiudi">×</button></div>
+      <label for="contact-name">Nome e cognome</label><input id="contact-name" required placeholder="Es. Alex Rossi">
+      <label for="contact-relation">Relazione</label><input id="contact-relation" required placeholder="Es. Figlia, amico, caregiver">
+      <label for="contact-phone">Telefono</label><input id="contact-phone" type="tel" placeholder="+39 ...">
+      <div class="dialog-actions"><button class="cancel-button" value="cancel">Annulla</button><button class="primary-button" id="save-contact" value="default">Aggiungi contatto</button></div>
+    </form>
+  </dialog>
+  <dialog class="preview-dialog" id="preview-dialog" aria-labelledby="preview-title"><div class="preview-header"><h2 id="preview-title">Anteprima documento</h2><button class="close-button" id="close-preview" type="button" aria-label="Chiudi anteprima">×</button></div><iframe id="preview-frame" title="Anteprima locale del documento"></iframe></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
