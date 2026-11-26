@@ -133,3 +133,12 @@ routing and payload-processing foundation behind more focused scenarios. The cur
 compliance-aware routing, while the [CAPPY simulator](./CAPPY/README.md) demonstrates the
 canonical FHIR and adapter layer. The simulator is conceptual and local: its API exchanges are
 illustrative and do not send live network requests.
+
+---
+## Architecture & Core Principles
+
+UHDG is engineered so that data sovereignty, universal usability, and sustainability are **architectural defaults**, not buried settings:
+
+* **[Privacy & Resilience (`PRIVACY.md`)](./PRIVACY.md):** Zero-knowledge, Bring Your Own Storage (BYOS), and offline-first "Flight Mode" (`?mode=airgap`) with open JSON/Markdown schemas.
+* **[Universal Accessibility (`ACCESSIBILITY.md`)](./ACCESSIBILITY.md):** WCAG & Minerva-inspired native semantic design—zero invasive overlays, full OS theme/contrast compliance, and Braille/screen-reader readiness.
+* **[Sustainable Software (`GREEN_IT.md`)](./GREEN_IT.md):** Lightweight client-side execution and minimal cloud footprint.
